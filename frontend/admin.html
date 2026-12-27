@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.png">
+<title>Dashboard Admin</title><link rel="stylesheet" href="assets/style.css">
+<script src="config.js" defer></script><script src="assets/app.js" defer></script></head>
+<body data-page="admin">
+<form id="login" class="card" hidden>
+  <img class="mark live big-mark" src="assets/logo.png" alt="">
+  <h2>Login Admin</h2>
+  <input name="username" placeholder="Username" autocomplete="username" required>
+  <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <div id="loginerror" class="error" role="alert"></div>
+  <button class="btn">Masuk</button>
+  <p class="dev small">Developer : <span>Cino Woyyy</span></p>
+</form>
+<div class="dash" hidden>
+  <aside class="side">
+    <header><span class="logo"><img class="mark " src="assets/logo.png" alt="">CurhatinAja</span><button class="ghost" id="logout">Keluar</button></header>
+    <input id="search" placeholder="Cari kode, mis. ANON-82731" aria-label="Cari">
+    <div class="tabs"><button class="ghost on" data-status="active">Aktif</button><button class="ghost" data-status="archived">Arsip</button><button class="ghost" id="readall">Tandai semua dibaca</button></div>
+    <div id="convs"><div class="empty">Memuat…</div></div>
+  </aside>
+  <main class="chat">
+    <header><button id="back" class="ghost">←</button><strong id="title">Pilih percakapan</strong><span id="state" class="muted small"></span>
+      <span class="actions" hidden><button id="archive" class="ghost">Arsipkan</button><button id="delete" class="ghost danger">Hapus</button></span></header>
+    <div id="list" class="list"><div class="empty">Belum ada percakapan yang dibuka.</div></div>
+    <div id="typing" class="muted typing" hidden></div>
+    <div id="error" class="error" role="alert"></div>
+    <div class="composer"><textarea id="input" rows="1" maxlength="2000" placeholder="Tulis pesan…" aria-label="Pesan"></textarea><button id="send" class="btn">Kirim</button></div>
+  </main>
+</div>
+</body></html>

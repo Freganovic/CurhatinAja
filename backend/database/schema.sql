@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS anonymous_users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  anonymous_code VARCHAR(20) NOT NULL UNIQUE,
+  session_token_hash CHAR(64) NOT NULL UNIQUE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS conversations (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  anonymous_user_id INT UNSIGNED NOT NULL UNIQUE,
+  status ENUM('active','archived') NOT NULL DEFAULT 'active',
+  last_message_at DATETIME NULL,
+  member_typing_at DATETIME NULL,
+  admin_typing_at DATETIME NULL,
+  member_seen_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (status, last_message_at),
+  FOREIGN KEY (anonymous_user_id) REFERENCES anonymous_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS messages (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  conversation_id INT UNSIGNED NOT NULL,
+  sender_type ENUM('member','admin') NOT NULL,
+  message TEXT NOT NULL,
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (conversation_id, id),
+  INDEX (conversation_id, sender_type, is_read),
+  FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS rate_limits (
+  bucket CHAR(64) PRIMARY KEY,
+  hits INT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  INDEX (expires_at)
+) ENGINE=InnoDB;

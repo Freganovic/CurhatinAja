@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.png">
+<title>Ruang Curhat</title><link rel="stylesheet" href="assets/style.css">
+<script src="config.js" defer></script><script src="assets/app.js" defer></script></head>
+<body data-page="chat">
+<main class="chat solo">
+  <header><a href="index.html" class="logo"><img class="mark live" src="assets/logo.png" alt="">CurhatinAja</a><span id="code" class="badge">…</span></header>
+  <p class="notice muted small">Riwayat tersimpan di browser ini. Menghapus cookie berarti kehilangan akses. Jangan tulis data pribadi. Ini bukan layanan darurat: jika kamu dalam bahaya, hubungi 112.</p>
+  <div id="list" class="list" aria-live="polite"><div class="empty">Memuat…</div></div>
+    <div id="typing" class="muted typing" hidden></div>
+    <div id="error" class="error" role="alert"></div>
+    <div class="composer"><textarea id="input" rows="1" maxlength="2000" placeholder="Tulis pesan…" aria-label="Pesan"></textarea><button id="send" class="btn">Kirim</button></div>
+</main>
+</body></html>
