@@ -71,7 +71,10 @@ function create_member(): array {
 }
 
 // Di produksi (PROXY_SECRET diisi), hanya terima request yang diteruskan Vercel
-if (PHP_SAPI !== 'cli' && getenv('PROXY_SECRET') && !hash_equals(getenv('PROXY_SECRET'), $_SERVER['HTTP_X_ORIGIN_SECRET'] ?? '')) {
+$expected = trim((string) getenv('PROXY_SECRET'));
+$received = trim($_SERVER['HTTP_X_ORIGIN_SECRET'] ?? '');
+if (PHP_SAPI !== 'cli' && $expected !== '' && !hash_equals($expected, $received)) {
+    error_log('secret ditolak: railway=' . strlen($expected) . ' diterima=' . strlen($received));
     http_response_code(403);
     exit;
 }
