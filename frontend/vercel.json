@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    { "src": "/(.*)", "headers": { "X-Frame-Options": "DENY" }, "continue": true },
+    {
+      "src": "/api.php",
+      "dest": "https://GANTI-DOMAIN-ANDA.up.railway.app/api.php",
+      "transforms": [
+        { "type": "request.headers", "op": "set", "target": { "key": "x-origin-secret" }, "args": "$PROXY_SECRET", "env": ["PROXY_SECRET"] }
+      ]
+    }
+  ]
+}

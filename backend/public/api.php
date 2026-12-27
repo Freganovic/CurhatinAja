@@ -32,7 +32,7 @@ try {
         $u = member();
         if ($action === 'm_init') {
             if (!$u) {
-                if (!allow('new|'.$_SERVER['REMOTE_ADDR'], 30, 3600)) fail('Terlalu banyak permintaan. Coba lagi nanti.', 429);
+                if (!allow('new|'.client_ip(), 30, 3600)) fail('Terlalu banyak permintaan. Coba lagi nanti.', 429);
                 $u = create_member();
             }
             out(['code' => $u['anonymous_code']]);
@@ -64,7 +64,7 @@ try {
     admin_session();
     if ($action === 'a_me') { out(['csrf' => empty($_SESSION['admin']) ? null : $_SESSION['csrf']]); }
     if ($action === 'a_login') {
-        if (!allow('login|'.$_SERVER['REMOTE_ADDR'], 5, 900)) fail('Terlalu banyak percobaan. Coba lagi dalam 15 menit.', 429);
+        if (!allow('login|'.client_ip(), 5, 900)) fail('Terlalu banyak percobaan. Coba lagi dalam 15 menit.', 429);
         $a = q('SELECT id, password FROM admins WHERE username = ?', [trim((string) ($in['username'] ?? ''))])->fetch();
         $hash = $a['password'] ?? password_hash('dummy', PASSWORD_DEFAULT);
         if (!password_verify((string) ($in['password'] ?? ''), $hash) || !$a) fail('Username atau password salah.', 403);

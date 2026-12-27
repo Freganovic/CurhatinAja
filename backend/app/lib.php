@@ -69,3 +69,14 @@ function create_member(): array {
     }
     throw new RuntimeException('Gagal membuat kode');
 }
+
+// Di produksi (PROXY_SECRET diisi), hanya terima request yang diteruskan Vercel
+if (PHP_SAPI !== 'cli' && getenv('PROXY_SECRET') && !hash_equals(getenv('PROXY_SECRET'), $_SERVER['HTTP_X_ORIGIN_SECRET'] ?? '')) {
+    http_response_code(403);
+    exit;
+}
+/** IP pengunjung asli untuk rate limit; header proxy hanya dipercaya jika secret cocok. */
+function client_ip(): string {
+    $fwd = getenv('PROXY_SECRET') ? ($_SERVER['HTTP_X_VERCEL_FORWARDED_FOR'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '') : '';
+    return trim(explode(',', $fwd)[0]) ?: $_SERVER['REMOTE_ADDR'];
+}
